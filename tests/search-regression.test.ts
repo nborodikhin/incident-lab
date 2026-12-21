@@ -20,7 +20,7 @@ beforeAll(async () => {
       PORT: "0",
       HOST: "127.0.0.1",
       RELEASE: "test-sha",
-      RUN_ID: "test-run",
+      RUN_ID: "search-regression",
     },
     stdio: ["ignore", "pipe", "pipe"],
   });
@@ -56,13 +56,20 @@ afterAll(async () => {
   if (dir) await rm(dir, { recursive: true, force: true });
 });
 
-describe("client search URL compatibility", () => {
+describe("client search URL regression", () => {
   test("returns matching active products for the path produced by searchUrl", async () => {
     const response = await fetch(`${base}${searchUrl("Книга")}`);
     expect(response.status).toBe(200);
     const body = await response.json();
     expect(body).toEqual({
-      products: [{ id: 1, name: "Книга об архитектуре", price: 240000, active: 1 }],
+      products: [
+        {
+          id: 1,
+          name: "Книга об архитектуре",
+          price: 240000,
+          active: 1,
+        },
+      ],
     });
   });
 });
